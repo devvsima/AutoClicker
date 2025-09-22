@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoClicker v1.0 - Веб-интерфейс</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNjAiIGZpbGw9IiM0YTkwZTIiIHN0cm9rZT0iIzJkNWFhMCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTQ1IDM1IEw0NSA3NSBMNTUgODUgTDY1IDc1IEw2NSA0NSBMNTUgMzUgWiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMmQ1YWEwIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI0NSIgeT0iMzUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxNSIgZmlsbD0iI2U4ZThlOCIgc3Ryb2tlPSIjMmQ1YWEwIiBzdHJva2Utd2lkdGg9IjEiLz48cmVjdCB4PSI1NSIgeT0iMzUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxNSIgZmlsbD0iI2U4ZThlOCIgc3Ryb2tlPSIjMmQ1YWEwIiBzdHJva2Utd2lkdGg9IjEiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjQ1IiByPSI0IiBmaWxsPSIjZmY2YjZiIiBvcGFjaXR5PSIwLjgiLz48Y2lyY2xlIGN4PSI4NSIgY3k9IjU1IiByPSIzIiBmaWxsPSIjZmY2YjZiIiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjY1IiByPSI1IiBmaWxsPSIjZmY2YjZiIiBvcGFjaXR5PSIwLjciLz48cGF0aCBkPSJNMzUgNTAgTDMwIDY1IEw0MCA2MCBMMM1gNzUgTDQ1IDU1IEwzNSA2MCBaIiBmaWxsPSIjZmZkOTNkIiBzdHJva2U9IiNkNGFmMzciIHN0cm9rZS13aWR0aD0iMSIvPjx0ZXh0IHg9IjY0IiB5PSIxMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMyZDVhYTAiPkF1dG9DbGlja2VyPC90ZXh0Pjwvc3ZnPg==">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <svg width="64" height="64" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="64" cy="64" r="60" fill="#4a90e2" stroke="#2d5aa0" stroke-width="4"/>
+                    <path d="M45 35 L45 75 L55 85 L65 75 L65 45 L55 35 Z" fill="#ffffff" stroke="#2d5aa0" stroke-width="2"/>
+                    <rect x="45" y="35" width="10" height="15" fill="#e8e8e8" stroke="#2d5aa0" stroke-width="1"/>
+                    <rect x="55" y="35" width="10" height="15" fill="#e8e8e8" stroke="#2d5aa0" stroke-width="1"/>
+                    <circle cx="75" cy="45" r="4" fill="#ff6b6b" opacity="0.8">
+                        <animate attributeName="opacity" values="0.8;0.3;0.8" dur="1s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="85" cy="55" r="3" fill="#ff6b6b" opacity="0.6">
+                        <animate attributeName="opacity" values="0.6;0.2;0.6" dur="1.2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="75" cy="65" r="5" fill="#ff6b6b" opacity="0.7">
+                        <animate attributeName="opacity" values="0.7;0.2;0.7" dur="0.8s" repeatCount="indefinite"/>
+                    </circle>
+                    <path d="M35 50 L30 65 L40 60 L35 75 L45 55 L35 60 Z" fill="#ffd93d" stroke="#d4af37" stroke-width="1"/>
+                </svg>
+            </div>
+            <h1>🖱️ AutoClicker</h1>
+            <div class="subtitle">Версия 1.0 - Веб-интерфейс</div>
+        </div>
+
+        <div class="section">
+            <h3>⚙️ Настройки кликов</h3>
+
+            <div class="form-group">
+                <label for="interval">Интервал (сек):</label>
+                <input type="number" id="interval" min="0.01" max="60" step="0.1" value="1.0">
+            </div>
+
+            <div class="form-group">
+                <label for="count">Количество кликов:</label>
+                <input type="number" id="count" min="0" max="10000" value="0">
+                <span class="small-text">(0 = бесконечно)</span>
+            </div>
+
+            <div class="form-group">
+                <label for="clickType">Тип клика:</label>
+                <select id="clickType">
+                    <option value="left">Левый</option>
+                    <option value="right">Правый</option>
+                    <option value="middle">Средний</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>📍 Позиция кликов</h3>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="useCurrentPos" checked>
+                <label for="useCurrentPos">Использовать текущую позицию мыши</label>
+            </div>
+
+            <div class="form-group">
+                <label for="xPos">X:</label>
+                <input type="number" id="xPos" min="0" max="9999" value="100" disabled>
+            </div>
+
+            <div class="form-group">
+                <label for="yPos">Y:</label>
+                <input type="number" id="yPos" min="0" max="9999" value="100" disabled>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="getCurrentPosition()">
+                    📍 Получить текущую позицию
+                </button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>⌨️ Горячие клавиши</h3>
+
+            <div class="form-group">
+                <label for="startHotkey">Запуск:</label>
+                <input type="text" id="startHotkey" value="f6" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="stopHotkey">Остановка:</label>
+                <input type="text" id="stopHotkey" value="f7" readonly>
+            </div>
+
+            <div class="hotkey-info">
+                <h4>ℹ️ Информация о горячих клавишах:</h4>
+                <p><strong>Запуск:</strong> <span id="startHotkeyDisplay">F6</span></p>
+                <p><strong>Остановка:</strong> <span id="stopHotkeyDisplay">F7</span></p>
+                <p><em>Горячие клавиши работают глобально, даже когда окно браузера не активно</em></p>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-primary" id="startBtn" onclick="startClicking()">
+                ▶️ Запустить
+            </button>
+            <button class="btn btn-danger" id="stopBtn" onclick="stopClicking()" disabled>
+                ⏹️ Остановить
+            </button>
+        </div>
+
+        <div class="status ready" id="status">
+            Готов к работе
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-secondary" onclick="saveSettings()">
+                💾 Сохранить настройки
+            </button>
+            <button class="btn btn-secondary" onclick="loadSettings()">
+                📁 Загрузить настройки
+            </button>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        let isClicking = false;
+        let statusCheckInterval;
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSettingsFromServer();
+            setupEventListeners();
+            startStatusCheck();
+        });
+
+        function setupEventListeners() {
+            // Переключение режима позиции
+            document.getElementById('useCurrentPos').addEventListener('change', function() {
+                const xPos = document.getElementById('xPos');
+                const yPos = document.getElementById('yPos');
+                if (this.checked) {
+                    xPos.disabled = true;
+                    yPos.disabled = true;
+                } else {
+                    xPos.disabled = false;
+                    yPos.disabled = false;
+                }
+            });
+
+            // Обновление горячих клавиш при изменении
+            document.getElementById('startHotkey').addEventListener('input', updateHotkeyDisplay);
+            document.getElementById('stopHotkey').addEventListener('input', updateHotkeyDisplay);
+        }
+
+        function updateHotkeyDisplay() {
+            const startKey = document.getElementById('startHotkey').value.toUpperCase();
+            const stopKey = document.getElementById('stopHotkey').value.toUpperCase();
+            document.getElementById('startHotkeyDisplay').textContent = startKey;
+            document.getElementById('stopHotkeyDisplay').textContent = stopKey;
+        }
+
+        function startStatusCheck() {
+            statusCheckInterval = setInterval(checkStatus, 1000);
+        }
+
+        function stopStatusCheck() {
+            if (statusCheckInterval) {
+                clearInterval(statusCheckInterval);
+            }
+        }
+
+        function checkStatus() {
+            fetch('/api/status')
+                .then(response => response.json())
+                .then(data => {
+                    updateUI(data.is_clicking);
+                })
+                .catch(error => {
+                    console.error('Ошибка проверки статуса:', error);
+                });
+        }
+
+        function updateUI(clicking) {
+            isClicking = clicking;
+            const startBtn = document.getElementById('startBtn');
+            const stopBtn = document.getElementById('stopBtn');
+            const status = document.getElementById('status');
+
+            if (clicking) {
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+                status.textContent = 'Автокликер запущен';
+                status.className = 'status running';
+            } else {
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                status.textContent = 'Автокликер остановлен';
+                status.className = 'status ready';
+            }
+        }
+
+        function startClicking() {
+            const settings = gatherSettings();
+
+            fetch('/api/settings', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(settings)
+            })
+            .then(() => {
+                return fetch('/api/start', {
+                    method: 'POST'
+                });
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    updateUI(true);
+                } else {
+                    alert('Не удалось запустить автокликер');
+                }
+            })
+            .catch(error => {
+                console.error('Ошибка запуска:', error);
+                alert('Ошибка запуска автокликера');
+            });
+        }
+
+        function stopClicking() {
+            fetch('/api/stop', {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    updateUI(false);
+                } else {
+                    alert('Не удалось остановить автокликер');
+                }
+            })
+            .catch(error => {
+                console.error('Ошибка остановки:', error);
+                alert('Ошибка остановки автокликера');
+            });
+        }
+
+        function gatherSettings() {
+            return {
+                click_interval: parseFloat(document.getElementById('interval').value),
+                click_count: parseInt(document.getElementById('count').value),
+                click_type: document.getElementById('clickType').value,
+                x_position: parseInt(document.getElementById('xPos').value),
+                y_position: parseInt(document.getElementById('yPos').value),
+                start_hotkey: document.getElementById('startHotkey').value,
+                stop_hotkey: document.getElementById('stopHotkey').value,
+                use_custom_position: !document.getElementById('useCurrentPos').checked
+            };
+        }
+
+        function getCurrentPosition() {
+            document.getElementById('status').textContent = 'Получение позиции мыши...';
+            document.getElementById('status').className = 'status running';
+
+            setTimeout(() => {
+                fetch('/api/position')
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('xPos').value = data.x;
+                        document.getElementById('yPos').value = data.y;
+                        document.getElementById('status').textContent = `Позиция обновлена: (${data.x}, ${data.y})`;
+                        document.getElementById('status').className = 'status ready';
+                    })
+                    .catch(error => {
+                        console.error('Ошибка получения позиции:', error);
+                        document.getElementById('status').textContent = 'Ошибка получения позиции';
+                        document.getElementById('status').className = 'status stopped';
+                    });
+            }, 1000);
+        }
+
+        function saveSettings() {
+            const settings = gatherSettings();
+
+            fetch('/api/settings', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(settings)
+            })
+            .then(() => {
+                return fetch('/api/save_settings', {
+                    method: 'POST'
+                });
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('status').textContent = 'Настройки сохранены';
+                    document.getElementById('status').className = 'status ready';
+                } else {
+                    alert('Не удалось сохранить настройки');
+                }
+            })
+            .catch(error => {
+                console.error('Ошибка сохранения:', error);
+                alert('Ошибка сохранения настроек');
+            });
+        }
+
+        function loadSettings() {
+            fetch('/api/load_settings', {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    applySettings(data.settings);
+                    document.getElementById('status').textContent = 'Настройки загружены';
+                    document.getElementById('status').className = 'status ready';
+                } else {
+                    alert('Не удалось загрузить настройки');
+                }
+            })
+            .catch(error => {
+                console.error('Ошибка загрузки:', error);
+                alert('Ошибка загрузки настроек');
+            });
+        }
+
+        function loadSettingsFromServer() {
+            fetch('/api/settings')
+                .then(response => response.json())
+                .then(data => {
+                    applySettings(data);
+                })
+                .catch(error => {
+                    console.error('Ошибка загрузки настроек:', error);
+                });
+        }
+
+        function applySettings(settings) {
+            document.getElementById('interval').value = settings.click_interval;
+            document.getElementById('count').value = settings.click_count;
+            document.getElementById('clickType').value = settings.click_type;
+            document.getElementById('xPos').value = settings.x_position;
+            document.getElementById('yPos').value = settings.y_position;
+            document.getElementById('startHotkey').value = settings.start_hotkey;
+            document.getElementById('stopHotkey').value = settings.stop_hotkey;
+            document.getElementById('useCurrentPos').checked = !settings.use_custom_position;
+
+            // Обновление состояния полей позиции
+            const event = new Event('change');
+            document.getElementById('useCurrentPos').dispatchEvent(event);
+
+            updateHotkeyDisplay();
+        }
+
+        // Закрытие соединения при выходе со страницы
+        window.addEventListener('beforeunload', function() {
+            stopStatusCheck();
+        });
+    </script>
+</body>
+</html>
