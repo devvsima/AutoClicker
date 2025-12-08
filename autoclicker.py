@@ -44,15 +44,21 @@ class AutoClicker:
         main_frame.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
 
         # Заголовок
-        title_label = ttk.Label(main_frame, text="AutoClicker", font=("Arial", 16, "bold"))
+        title_label = ttk.Label(
+            main_frame, text="AutoClicker", font=("Arial", 16, "bold")
+        )
         title_label.grid(row=0, column=0, columnspan=2, pady=(0, 20))
 
         # Настройки кликов
         click_frame = ttk.LabelFrame(main_frame, text="Настройки кликов", padding="10")
-        click_frame.grid(row=1, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(0, 10))
+        click_frame.grid(
+            row=1, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(0, 10)
+        )
 
         # Интервал между кликами
-        ttk.Label(click_frame, text="Интервал (сек):").grid(row=0, column=0, sticky=tk.W, pady=2)
+        ttk.Label(click_frame, text="Интервал (сек):").grid(
+            row=0, column=0, sticky=tk.W, pady=2
+        )
         self.interval_var = tk.DoubleVar(value=self.settings["click_interval"])
         interval_spinbox = ttk.Spinbox(
             click_frame,
@@ -65,10 +71,17 @@ class AutoClicker:
         interval_spinbox.grid(row=0, column=1, sticky=tk.W, padx=(10, 0), pady=2)
 
         # Количество кликов
-        ttk.Label(click_frame, text="Количество кликов:").grid(row=1, column=0, sticky=tk.W, pady=2)
+        ttk.Label(click_frame, text="Количество кликов:").grid(
+            row=1, column=0, sticky=tk.W, pady=2
+        )
         self.count_var = tk.IntVar(value=self.settings["click_count"])
         count_spinbox = ttk.Spinbox(
-            click_frame, from_=0, to=10000, increment=1, textvariable=self.count_var, width=10
+            click_frame,
+            from_=0,
+            to=10000,
+            increment=1,
+            textvariable=self.count_var,
+            width=10,
         )
         count_spinbox.grid(row=1, column=1, sticky=tk.W, padx=(10, 0), pady=2)
         ttk.Label(click_frame, text="(0 = бесконечно)", font=("Arial", 8)).grid(
@@ -76,7 +89,9 @@ class AutoClicker:
         )
 
         # Тип клика
-        ttk.Label(click_frame, text="Тип клика:").grid(row=2, column=0, sticky=tk.W, pady=2)
+        ttk.Label(click_frame, text="Тип клика:").grid(
+            row=2, column=0, sticky=tk.W, pady=2
+        )
         self.click_type_var = tk.StringVar(value=self.settings["click_type"])
         click_type_combo = ttk.Combobox(
             click_frame,
@@ -89,10 +104,14 @@ class AutoClicker:
 
         # Позиция кликов
         position_frame = ttk.LabelFrame(main_frame, text="Позиция кликов", padding="10")
-        position_frame.grid(row=2, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(0, 10))
+        position_frame.grid(
+            row=2, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(0, 10)
+        )
 
         # Чекбокс для использования текущей позиции мыши
-        self.use_current_pos_var = tk.BooleanVar(value=not self.settings["use_custom_position"])
+        self.use_current_pos_var = tk.BooleanVar(
+            value=not self.settings["use_custom_position"]
+        )
         current_pos_check = ttk.Checkbutton(
             position_frame,
             text="Использовать текущую позицию мыши",
@@ -105,47 +124,71 @@ class AutoClicker:
         ttk.Label(position_frame, text="X:").grid(row=1, column=0, sticky=tk.W, pady=2)
         self.x_var = tk.IntVar(value=self.settings["x_position"])
         self.x_spinbox = ttk.Spinbox(
-            position_frame, from_=0, to=9999, increment=1, textvariable=self.x_var, width=8
+            position_frame,
+            from_=0,
+            to=9999,
+            increment=1,
+            textvariable=self.x_var,
+            width=8,
         )
         self.x_spinbox.grid(row=1, column=1, sticky=tk.W, padx=(10, 0), pady=2)
 
         ttk.Label(position_frame, text="Y:").grid(row=2, column=0, sticky=tk.W, pady=2)
         self.y_var = tk.IntVar(value=self.settings["y_position"])
         self.y_spinbox = ttk.Spinbox(
-            position_frame, from_=0, to=9999, increment=1, textvariable=self.y_var, width=8
+            position_frame,
+            from_=0,
+            to=9999,
+            increment=1,
+            textvariable=self.y_var,
+            width=8,
         )
         self.y_spinbox.grid(row=2, column=1, sticky=tk.W, padx=(10, 0), pady=2)
 
         # Кнопка для получения текущей позиции
         get_pos_btn = ttk.Button(
-            position_frame, text="Получить текущую позицию", command=self.get_current_position
+            position_frame,
+            text="Получить текущую позицию",
+            command=self.get_current_position,
         )
         get_pos_btn.grid(row=3, column=0, columnspan=2, pady=(10, 0))
 
         # Горячие клавиши
         hotkey_frame = ttk.LabelFrame(main_frame, text="Горячие клавиши", padding="10")
-        hotkey_frame.grid(row=3, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(0, 10))
+        hotkey_frame.grid(
+            row=3, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(0, 10)
+        )
 
         # Клавиша запуска
-        ttk.Label(hotkey_frame, text="Запуск:").grid(row=0, column=0, sticky=tk.W, pady=2)
+        ttk.Label(hotkey_frame, text="Запуск:").grid(
+            row=0, column=0, sticky=tk.W, pady=2
+        )
         self.start_hotkey_var = tk.StringVar(value=self.settings["start_hotkey"])
         self.start_hotkey_entry = ttk.Entry(
             hotkey_frame, textvariable=self.start_hotkey_var, width=10
         )
         self.start_hotkey_entry.grid(row=0, column=1, sticky=tk.W, padx=(10, 0), pady=2)
-        self.start_hotkey_entry.bind("<KeyPress>", lambda e: self.capture_hotkey(e, "start"))
+        self.start_hotkey_entry.bind(
+            "<KeyPress>", lambda e: self.capture_hotkey(e, "start")
+        )
 
         # Клавиша остановки
-        ttk.Label(hotkey_frame, text="Остановка:").grid(row=1, column=0, sticky=tk.W, pady=2)
+        ttk.Label(hotkey_frame, text="Остановка:").grid(
+            row=1, column=0, sticky=tk.W, pady=2
+        )
         self.stop_hotkey_var = tk.StringVar(value=self.settings["stop_hotkey"])
         self.stop_hotkey_entry = ttk.Entry(
             hotkey_frame, textvariable=self.stop_hotkey_var, width=10
         )
         self.stop_hotkey_entry.grid(row=1, column=1, sticky=tk.W, padx=(10, 0), pady=2)
-        self.stop_hotkey_entry.bind("<KeyPress>", lambda e: self.capture_hotkey(e, "stop"))
+        self.stop_hotkey_entry.bind(
+            "<KeyPress>", lambda e: self.capture_hotkey(e, "stop")
+        )
 
         ttk.Label(
-            hotkey_frame, text="Нажмите в поле и затем нужную клавишу", font=("Arial", 8)
+            hotkey_frame,
+            text="Нажмите в поле и затем нужную клавишу",
+            font=("Arial", 8),
         ).grid(row=2, column=0, columnspan=2, pady=(5, 0))
 
         # Кнопки управления
@@ -158,14 +201,21 @@ class AutoClicker:
         self.start_button.grid(row=0, column=0, padx=(0, 10))
 
         self.stop_button = ttk.Button(
-            control_frame, text="Остановить", command=self.stop_clicking, width=15, state="disabled"
+            control_frame,
+            text="Остановить",
+            command=self.stop_clicking,
+            width=15,
+            state="disabled",
         )
         self.stop_button.grid(row=0, column=1)
 
         # Статус
         self.status_var = tk.StringVar(value="Готов к работе")
         status_label = ttk.Label(
-            main_frame, textvariable=self.status_var, font=("Arial", 9), foreground="green"
+            main_frame,
+            textvariable=self.status_var,
+            font=("Arial", 9),
+            foreground="green",
         )
         status_label.grid(row=5, column=0, columnspan=2, pady=(0, 10))
 
@@ -174,12 +224,18 @@ class AutoClicker:
         settings_frame.grid(row=6, column=0, columnspan=2)
 
         save_btn = ttk.Button(
-            settings_frame, text="Сохранить настройки", command=self.save_settings, width=15
+            settings_frame,
+            text="Сохранить настройки",
+            command=self.save_settings,
+            width=15,
         )
         save_btn.grid(row=0, column=0, padx=(0, 10))
 
         load_btn = ttk.Button(
-            settings_frame, text="Загрузить настройки", command=self.load_settings, width=15
+            settings_frame,
+            text="Загрузить настройки",
+            command=self.load_settings,
+            width=15,
         )
         load_btn.grid(row=0, column=1)
 
@@ -202,7 +258,9 @@ class AutoClicker:
             position = mouse.Controller().position
             self.x_var.set(int(position[0]))
             self.y_var.set(int(position[1]))
-            self.status_var.set(f"Позиция обновлена: ({int(position[0])}, {int(position[1])})")
+            self.status_var.set(
+                f"Позиция обновлена: ({int(position[0])}, {int(position[1])})"
+            )
 
         # Небольшая задержка чтобы пользователь успел убрать мышь с кнопки
         self.root.after(1000, get_pos)
@@ -320,7 +378,10 @@ class AutoClicker:
 
             except Exception as e:
                 self.root.after(
-                    0, lambda: messagebox.showerror("Ошибка", f"Ошибка при клике: {str(e)}")
+                    0,
+                    lambda: messagebox.showerror(
+                        "Ошибка", f"Ошибка при клике: {str(e)}"
+                    ),
                 )
                 break
 

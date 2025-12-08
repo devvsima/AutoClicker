@@ -167,7 +167,9 @@ def index():
 @app.route("/api/status")
 def get_status():
     """Получение текущего статуса"""
-    return jsonify({"is_clicking": autoclicker.is_clicking, "settings": autoclicker.settings})
+    return jsonify(
+        {"is_clicking": autoclicker.is_clicking, "settings": autoclicker.settings}
+    )
 
 
 @app.route("/api/start", methods=["POST"])
@@ -249,7 +251,9 @@ if __name__ == "__main__":
     browser_thread.start()
 
     # Минимизация консоли через 2 секунды
-    hide_thread = threading.Thread(target=lambda: (time.sleep(2), hide_console()), daemon=True)
+    hide_thread = threading.Thread(
+        target=lambda: (time.sleep(2), hide_console()), daemon=True
+    )
     hide_thread.start()
 
     # Запуск Flask приложения

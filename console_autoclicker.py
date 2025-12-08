@@ -41,7 +41,9 @@ class ConsoleAutoClicker:
         )
         print(f"  Тип клика: {self.settings['click_type']}")
         if self.settings["use_custom_position"]:
-            print(f"  Позиция: ({self.settings['x_position']}, {self.settings['y_position']})")
+            print(
+                f"  Позиция: ({self.settings['x_position']}, {self.settings['y_position']})"
+            )
         else:
             print("  Позиция: Текущая позиция мыши")
         print(
@@ -262,8 +264,16 @@ class ConsoleAutoClicker:
             print("✅ Будет использоваться текущая позиция мыши")
         elif choice == "2":
             try:
-                x = int(input(f"Введите X координату (текущая: {self.settings['x_position']}): "))
-                y = int(input(f"Введите Y координату (текущая: {self.settings['y_position']}): "))
+                x = int(
+                    input(
+                        f"Введите X координату (текущая: {self.settings['x_position']}): "
+                    )
+                )
+                y = int(
+                    input(
+                        f"Введите Y координату (текущая: {self.settings['y_position']}): "
+                    )
+                )
                 self.settings["x_position"] = x
                 self.settings["y_position"] = y
                 self.settings["use_custom_position"] = True
@@ -290,11 +300,15 @@ class ConsoleAutoClicker:
         print(f"Остановка: {self.settings['stop_hotkey'].upper()}")
         print()
 
-        start_key = input("Введите клавишу запуска (например, f6, f1, space): ").lower().strip()
+        start_key = (
+            input("Введите клавишу запуска (например, f6, f1, space): ").lower().strip()
+        )
         if start_key:
             self.settings["start_hotkey"] = start_key
 
-        stop_key = input("Введите клавишу остановки (например, f7, f2, esc): ").lower().strip()
+        stop_key = (
+            input("Введите клавишу остановки (например, f7, f2, esc): ").lower().strip()
+        )
         if stop_key:
             self.settings["stop_hotkey"] = stop_key
 
