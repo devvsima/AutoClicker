@@ -266,9 +266,11 @@ class ConsoleAutoClicker:
             print("✅ Будет использоваться текущая позиция мыши")
         elif choice == "2":
             try:
-                x_prompt = f"Введите X координату (текущая: {self.settings['x_position']}): "
+                x_curr = self.settings['x_position']
+                x_prompt = f"Введите X координату (текущая: {x_curr}): "
                 x = int(input(x_prompt))
-                y_prompt = f"Введите Y координату (текущая: {self.settings['y_position']}): "
+                y_curr = self.settings['y_position']
+                y_prompt = f"Введите Y координату (текущая: {y_curr}): "
                 y = int(input(y_prompt))
                 self.settings["x_position"] = x
                 self.settings["y_position"] = y
@@ -309,9 +311,9 @@ class ConsoleAutoClicker:
             self.settings["stop_hotkey"] = stop_key
 
         self.setup_hotkeys()
-        start_key = self.settings['start_hotkey'].upper()
-        stop_key = self.settings['stop_hotkey'].upper()
-        print(f"✅ Горячие клавиши обновлены: Запуск - {start_key}, Остановка - {stop_key}")
+        s_key = self.settings['start_hotkey'].upper()
+        st_key = self.settings['stop_hotkey'].upper()
+        print(f"✅ Горячие клавиши обновлены: Запуск - {s_key}, Остановка - {st_key}")
 
         input("\nНажмите Enter для продолжения...")
 

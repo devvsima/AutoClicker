@@ -65,16 +65,14 @@ def smooth_mouse_move(start_x, start_y, end_x, end_y, duration=0.3):
             mid_y = (start_y + end_y) / 2 + random.randint(-20, 20)
 
             # Quadratic Bezier curve formula
-            x = (
-                (1 - eased_t) ** 2 * start_x
-                + 2 * (1 - eased_t) * eased_t * mid_x
-                + eased_t ** 2 * end_x
-            )
-            y = (
-                (1 - eased_t) ** 2 * start_y
-                + 2 * (1 - eased_t) * eased_t * mid_y
-                + eased_t**2 * end_y
-            )
+            term1 = (1 - eased_t) ** 2 * start_x
+            term2 = 2 * (1 - eased_t) * eased_t * mid_x
+            term3 = eased_t ** 2 * end_x
+            x = term1 + term2 + term3
+            yterm1 = (1 - eased_t) ** 2 * start_y
+            yterm2 = 2 * (1 - eased_t) * eased_t * mid_y
+            yterm3 = eased_t ** 2 * end_y
+            y = yterm1 + yterm2 + yterm3
         else:
             # Linear interpolation with easing
             x = start_x + (end_x - start_x) * eased_t
