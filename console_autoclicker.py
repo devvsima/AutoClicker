@@ -36,19 +36,22 @@ class ConsoleAutoClicker:
         print()
         print("Текущие настройки:")
         print(f"  Интервал между кликами: {self.settings['click_interval']} сек")
-        print(
-            f"  Количество кликов: {self.settings['click_count'] if self.settings['click_count'] > 0 else 'Бесконечно'}"
+        count_display = (
+            self.settings['click_count']
+            if self.settings['click_count'] > 0
+            else 'Бесконечно'
         )
+        print(f"  Количество кликов: {count_display}")
         print(f"  Тип клика: {self.settings['click_type']}")
         if self.settings["use_custom_position"]:
-            print(
-                f"  Позиция: ({self.settings['x_position']}, {self.settings['y_position']})"
-            )
+            x_pos = self.settings['x_position']
+            y_pos = self.settings['y_position']
+            print(f"  Позиция: ({x_pos}, {y_pos})")
         else:
             print("  Позиция: Текущая позиция мыши")
-        print(
-            f"  Горячие клавиши: Запуск - {self.settings['start_hotkey'].upper()}, Остановка - {self.settings['stop_hotkey'].upper()}"
-        )
+        start_key = self.settings['start_hotkey'].upper()
+        stop_key = self.settings['stop_hotkey'].upper()
+        print(f"  Горячие клавиши: Запуск - {start_key}, Остановка - {stop_key}")
         print()
 
         if self.is_clicking:
@@ -86,17 +89,15 @@ class ConsoleAutoClicker:
                 if key_name == self.settings["start_hotkey"]:
                     if not self.is_clicking:
                         self.start_clicking()
-                        print(
-                            f"\n🟢 Автокликер запущен горячей клавишей {self.settings['start_hotkey'].upper()}"
-                        )
+                        key_upper = self.settings['start_hotkey'].upper()
+                        print(f"\n🟢 Автокликер запущен горячей клавишей {key_upper}")
                 elif key_name == self.settings["stop_hotkey"]:
                     if self.is_clicking:
                         self.stop_clicking()
-                        print(
-                            f"\n🔴 Автокликер остановлен горячей клавишей {self.settings['stop_hotkey'].upper()}"
-                        )
-            except Exception:
-                pass
+                        key_upper = self.settings['stop_hotkey'].upper()
+                        print(f"\n🔴 Автокликер остановлен горячей клавишей {key_upper}")
+            except Exception as ex:
+                print(f"Hotkey error: {ex}")
 
         self.hotkey_listener = keyboard.Listener(on_press=on_key_press)
         self.hotkey_listener.start()
@@ -130,9 +131,8 @@ class ConsoleAutoClicker:
         else:
             button = Button.middle
 
-        print(
-            f"\n🚀 Автокликер запущен! Нажмите {self.settings['stop_hotkey'].upper()} для остановки"
-        )
+        stop_key = self.settings['stop_hotkey'].upper()
+        print(f"\n🚀 Автокликер запущен! Нажмите {stop_key} для остановки")
 
         while self.is_clicking:
             # Проверка лимита кликов
@@ -212,9 +212,11 @@ class ConsoleAutoClicker:
         try:
             current = self.settings["click_count"]
             current_text = str(current) if current > 0 else "бесконечно"
-            new_count = input(
-                f"Введите количество кликов (текущее: {current_text}, 0 = бесконечно): "
+            prompt = (
+                f"Введите количество кликов "
+                f"(текущее: {current_text}, 0 = бесконечно): "
             )
+            new_count = input(prompt)
             if new_count.strip():
                 count = int(new_count)
                 if count >= 0:
@@ -264,16 +266,10 @@ class ConsoleAutoClicker:
             print("✅ Будет использоваться текущая позиция мыши")
         elif choice == "2":
             try:
-                x = int(
-                    input(
-                        f"Введите X координату (текущая: {self.settings['x_position']}): "
-                    )
-                )
-                y = int(
-                    input(
-                        f"Введите Y координату (текущая: {self.settings['y_position']}): "
-                    )
-                )
+                x_prompt = f"Введите X координату (текущая: {self.settings['x_position']}): "
+                x = int(input(x_prompt))
+                y_prompt = f"Введите Y координату (текущая: {self.settings['y_position']}): "
+                y = int(input(y_prompt))
                 self.settings["x_position"] = x
                 self.settings["y_position"] = y
                 self.settings["use_custom_position"] = True
@@ -295,7 +291,7 @@ class ConsoleAutoClicker:
 
     def configure_hotkeys(self):
         """Настройка горячих клавиш"""
-        print(f"\nТекущие горячие клавиши:")
+        print("\nТекущие горячие клавиши:")
         print(f"Запуск: {self.settings['start_hotkey'].upper()}")
         print(f"Остановка: {self.settings['stop_hotkey'].upper()}")
         print()
@@ -313,9 +309,9 @@ class ConsoleAutoClicker:
             self.settings["stop_hotkey"] = stop_key
 
         self.setup_hotkeys()
-        print(
-            f"✅ Горячие клавиши обновлены: Запуск - {self.settings['start_hotkey'].upper()}, Остановка - {self.settings['stop_hotkey'].upper()}"
-        )
+        start_key = self.settings['start_hotkey'].upper()
+        stop_key = self.settings['stop_hotkey'].upper()
+        print(f"✅ Горячие клавиши обновлены: Запуск - {start_key}, Остановка - {stop_key}")
 
         input("\nНажмите Enter для продолжения...")
 

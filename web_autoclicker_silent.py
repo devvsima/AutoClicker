@@ -1,6 +1,5 @@
 import json
 import os
-import subprocess
 import sys
 import threading
 import time
@@ -55,8 +54,8 @@ class WebAutoClicker:
                 elif key_name == self.settings["stop_hotkey"]:
                     if self.is_clicking:
                         self.stop_clicking()
-            except Exception:
-                pass
+            except Exception as ex:
+                print(f"Hotkey error: {ex}")
 
         self.hotkey_listener = keyboard.Listener(on_press=on_key_press)
         self.hotkey_listener.start()
@@ -234,7 +233,7 @@ def hide_console():
             ctypes.windll.user32.ShowWindow(
                 ctypes.windll.kernel32.GetConsoleWindow(), 6
             )  # SW_MINIMIZE
-        except:
+        except Exception:
             pass
 
 

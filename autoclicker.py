@@ -7,7 +7,6 @@ from tkinter import messagebox, ttk
 
 from pynput import keyboard, mouse
 from pynput.mouse import Button
-from pynput.mouse import Listener as MouseListener
 
 
 class AutoClicker:
@@ -295,8 +294,8 @@ class AutoClicker:
                 elif key_name == self.stop_hotkey_var.get():
                     if self.is_clicking:
                         self.root.after(0, self.stop_clicking)
-            except Exception:
-                pass
+            except Exception as ex:
+                print(f"Hotkey error: {ex}")
 
         self.hotkey_listener = keyboard.Listener(on_press=on_key_press)
         self.hotkey_listener.start()
@@ -376,10 +375,10 @@ class AutoClicker:
                 # Задержка между кликами
                 time.sleep(self.settings["click_interval"])
 
-            except Exception as e:
+            except Exception as err:
                 self.root.after(
                     0,
-                    lambda: messagebox.showerror(
+                    lambda e=err: messagebox.showerror(
                         "Ошибка", f"Ошибка при клике: {str(e)}"
                     ),
                 )

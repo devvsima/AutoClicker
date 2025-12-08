@@ -68,7 +68,7 @@ def smooth_mouse_move(start_x, start_y, end_x, end_y, duration=0.3):
             x = (
                 (1 - eased_t) ** 2 * start_x
                 + 2 * (1 - eased_t) * eased_t * mid_x
-                + eased_t**2 * end_x
+                + eased_t ** 2 * end_x
             )
             y = (
                 (1 - eased_t) ** 2 * start_y
@@ -220,7 +220,6 @@ def get_human_like_delay(min_delay, max_delay):
 
 def main_loop():
     """The core simulation loop running on a separate thread."""
-    global running
 
     print("=" * 50)
     print("   HUMAN-LIKE ACTIVITY SIMULATOR")
@@ -267,7 +266,7 @@ def main_loop():
 
 def cleanup_and_exit():
     """Clean up keyboard/mouse controllers before exiting."""
-    global running, keyboard_controller
+    global running
     running = False
     print("\n🔧 Cleaning up keyboard and mouse controllers...")
     try:
@@ -275,9 +274,9 @@ def cleanup_and_exit():
         for key in [keyboard.Key.shift, keyboard.Key.ctrl, keyboard.Key.alt]:
             try:
                 keyboard_controller.release(key)
-            except:
+            except Exception:
                 pass
-    except:
+    except Exception:
         pass
 
 
