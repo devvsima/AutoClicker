@@ -54,8 +54,8 @@ class WebAutoClicker:
                 elif key_name == self.settings["stop_hotkey"]:
                     if self.is_clicking:
                         self.stop_clicking()
-            except Exception:
-                pass
+            except Exception as ex:
+                print(f"Hotkey error: {ex}")
 
         self.hotkey_listener = keyboard.Listener(on_press=on_key_press)
         self.hotkey_listener.start()
@@ -166,7 +166,9 @@ def index():
 @app.route("/api/status")
 def get_status():
     """Получение текущего статуса"""
-    return jsonify({"is_clicking": autoclicker.is_clicking, "settings": autoclicker.settings})
+    return jsonify(
+        {"is_clicking": autoclicker.is_clicking, "settings": autoclicker.settings}
+    )
 
 
 @app.route("/api/start", methods=["POST"])
@@ -231,7 +233,7 @@ def hide_console():
             ctypes.windll.user32.ShowWindow(
                 ctypes.windll.kernel32.GetConsoleWindow(), 6
             )  # SW_MINIMIZE
-        except:
+        except Exception:
             pass
 
 
@@ -248,7 +250,9 @@ if __name__ == "__main__":
     browser_thread.start()
 
     # Минимизация консоли через 2 секунды
-    hide_thread = threading.Thread(target=lambda: (time.sleep(2), hide_console()), daemon=True)
+    hide_thread = threading.Thread(
+        target=lambda: (time.sleep(2), hide_console()), daemon=True
+    )
     hide_thread.start()
 
     # Запуск Flask приложения
